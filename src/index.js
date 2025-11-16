@@ -21,11 +21,21 @@ export {
 // Gaussian Models
 export { GaussianProcess, Kernels } from './models/gaussian/GaussianProcess.js';
 export { KalmanFilter, ExtendedKalmanFilter } from './models/gaussian/KalmanFilter.js';
+export {
+  ParticleFilter,
+  AuxiliaryParticleFilter,
+  RegularizedParticleFilter
+} from './models/gaussian/ParticleFilter.js';
+
+// Probability Distributions
+export { Normal, MultivariateNormal } from './models/distributions/Normal.js';
+export { Bernoulli, Binomial, Multinomial, Poisson } from './models/distributions/Discrete.js';
 
 // Utilities
 export * as MatrixUtils from './utils/matrix.js';
 export * as StatsUtils from './utils/statistics.js';
 export * as ValidationUtils from './utils/validation.js';
+export * as EvaluationUtils from './utils/evaluation.js';
 
 // Version
 export const version = '1.0.0';
@@ -48,11 +58,23 @@ export default {
   Kernels,
   KalmanFilter,
   ExtendedKalmanFilter,
+  ParticleFilter,
+  AuxiliaryParticleFilter,
+  RegularizedParticleFilter,
+
+  // Distributions
+  Normal,
+  MultivariateNormal,
+  Bernoulli,
+  Binomial,
+  Multinomial,
+  Poisson,
 
   // Utils
   MatrixUtils,
   StatsUtils,
   ValidationUtils,
+  EvaluationUtils,
 
   version
 };
