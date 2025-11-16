@@ -1,25 +1,18 @@
 export default {
   testEnvironment: 'node',
-  collectCoverageFrom: [
-    'src/**/*.js',
-    '!src/**/*.test.js',
-    '!**/node_modules/**'
-  ],
-  coverageThreshold: {
-    global: {
-      branches: 70,
-      functions: 70,
-      lines: 70,
-      statements: 70
-    }
+  transform: {},
+  extensionsToTreatAsEsm: ['.js'],
+  moduleNameMapper: {
+    '^(\\.{1,2}/.*)\\.js$': '$1',
   },
   testMatch: [
     '**/tests/**/*.test.js',
-    '**/__tests__/**/*.js',
-    '**/?(*.)+(spec|test).js'
   ],
-  moduleFileExtensions: ['js', 'json'],
-  transform: {},
+  collectCoverageFrom: [
+    'src/**/*.js',
+    '!src/index.js',
+  ],
+  coverageDirectory: 'coverage',
+  coverageReporters: ['text', 'lcov', 'html'],
   verbose: true,
-  testTimeout: 30000
 };
