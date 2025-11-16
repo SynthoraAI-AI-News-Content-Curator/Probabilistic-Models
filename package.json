@@ -1,0 +1,67 @@
+{
+  "name": "synthoraai-candidate-crawlers",
+  "version": "1.0.0",
+  "description": "Comprehensive collection of production-ready crawlers for SynthoraAI - AI-powered government & news article content curator",
+  "main": "src/index.js",
+  "type": "module",
+  "scripts": {
+    "crawl:all": "node src/index.js",
+    "crawl:government": "node src/crawlers/governmentCrawler.js",
+    "crawl:news": "node src/crawlers/newsCrawler.js",
+    "crawl:rss": "node src/crawlers/rssCrawler.js",
+    "crawl:dynamic": "node src/crawlers/dynamicCrawler.js",
+    "crawl:api": "node src/crawlers/apiCrawler.js",
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "test:coverage": "jest --coverage",
+    "lint": "eslint src/**/*.js",
+    "format": "prettier --write \"src/**/*.js\"",
+    "dev": "nodemon src/index.js",
+    "build": "echo 'Build complete'",
+    "start": "node src/index.js"
+  },
+  "keywords": [
+    "crawler",
+    "web-scraper",
+    "government",
+    "news",
+    "ai",
+    "synthoraai",
+    "content-curator",
+    "article-aggregator"
+  ],
+  "author": "SynthoraAI Team",
+  "license": "MIT",
+  "dependencies": {
+    "axios": "^1.6.7",
+    "cheerio": "^1.0.0-rc.12",
+    "puppeteer": "^21.11.0",
+    "dotenv": "^16.4.5",
+    "mongodb": "^6.3.0",
+    "mongoose": "^8.1.1",
+    "rss-parser": "^3.13.0",
+    "node-cron": "^3.0.3",
+    "winston": "^3.11.0",
+    "p-limit": "^5.0.0",
+    "p-retry": "^6.2.0",
+    "robots-parser": "^3.0.1",
+    "playwright": "^1.41.2",
+    "date-fns": "^3.3.1",
+    "openai": "^4.28.0",
+    "@google/generative-ai": "^0.2.1",
+    "natural": "^6.10.4",
+    "compromise": "^14.11.0",
+    "langchain": "^0.1.20",
+    "xml2js": "^0.6.2"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "eslint": "^8.56.0",
+    "prettier": "^3.2.5",
+    "nodemon": "^3.0.3",
+    "@types/jest": "^29.5.12"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

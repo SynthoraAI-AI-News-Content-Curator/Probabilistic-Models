@@ -1,0 +1,89 @@
+version: '3.8'
+
+services:
+  # MongoDB Database
+  mongodb:
+    image: mongo:6
+    container_name: synthoraai-mongodb
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: admin
+      MONGO_INITDB_ROOT_PASSWORD: password123
+      MONGO_INITDB_DATABASE: synthoraai
+    volumes:
+      - mongodb_data:/data/db
+      - mongodb_config:/data/configdb
+    networks:
+      - synthoraai-network
+
+  # Redis Cache (optional)
+  redis:
+    image: redis:7-alpine
+    container_name: synthoraai-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    networks:
+      - synthoraai-network
+
+  # Crawler Application
+  crawler:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: synthoraai-crawler
+    restart: unless-stopped
+    depends_on:
+      - mongodb
+      - redis
+    environment:
+      - NODE_ENV=production
+      - MONGODB_URI=mongodb://admin:password123@mongodb:27017/synthoraai?authSource=admin
+      - GOOGLE_AI_API_KEY=${GOOGLE_AI_API_KEY}
+      - NEWS_API_KEY=${NEWS_API_KEY}
+      - AICC_API_URL=${AICC_API_URL}
+      - LOG_LEVEL=info
+    volumes:
+      - ./logs:/app/logs
+      - ./src:/app/src:ro
+    networks:
+      - synthoraai-network
+    command: node src/index.js
+
+  # Scheduled Crawler (runs daily)
+  crawler-scheduler:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: synthoraai-scheduler
+    restart: unless-stopped
+    depends_on:
+      - mongodb
+      - crawler
+    environment:
+      - NODE_ENV=production
+      - MONGODB_URI=mongodb://admin:password123@mongodb:27017/synthoraai?authSource=admin
+      - GOOGLE_AI_API_KEY=${GOOGLE_AI_API_KEY}
+      - NEWS_API_KEY=${NEWS_API_KEY}
+      - CRON_SCHEDULE=0 6,18 * * *
+    volumes:
+      - ./logs:/app/logs
+    networks:
+      - synthoraai-network
+    command: node -e "const cron = require('node-cron'); const { CrawlerOrchestrator } = require('./src/index.js'); cron.schedule('0 6,18 * * *', async () => { const orchestrator = new CrawlerOrchestrator(); await orchestrator.runAll(); });"
+
+networks:
+  synthoraai-network:
+    driver: bridge
+
+volumes:
+  mongodb_data:
+    driver: local
+  mongodb_config:
+    driver: local
+  redis_data:
+    driver: local
